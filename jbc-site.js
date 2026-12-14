@@ -38,7 +38,7 @@
       '    justify-content: center;',
       '    position: absolute;',
       '    top: 50%;',
-      '    left: 50%;',
+      '    left: 44%;',
       '    transform: translate(-50%, -50%);',
       '    z-index: 5;',
       '    font-family: "Montserrat", sans-serif;',
