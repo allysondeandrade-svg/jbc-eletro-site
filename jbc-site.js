@@ -217,8 +217,8 @@
       '  height: 96px;',
       '  border-radius: 50%;',
       '  background: #ffffff;',
-      '  border: 2px solid #e2e8f0;',
-      '  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);',
+      '  border: 2.5px solid #D4AF37;',
+      '  box-shadow: 0 3px 10px rgba(212, 175, 55, 0.2);',
       '  display: flex;',
       '  align-items: center;',
       '  justify-content: center;',
@@ -227,8 +227,8 @@
       '  transition: border-color 0.2s ease, box-shadow 0.2s ease;',
       '}',
       '.jbc-cat-item:hover .jbc-cat-circle {',
-      '  border-color: #008060;',
-      '  box-shadow: 0 5px 14px rgba(0, 128, 96, 0.16);',
+      '  border-color: #E5C158;',
+      '  box-shadow: 0 5px 16px rgba(212, 175, 55, 0.4);',
       '}',
       '.jbc-cat-circle img {',
       '  width: 100%;',
@@ -518,6 +518,16 @@
         nome: 'Banhos-Marias',
         url: 'https://www.jbceletro.com.br/marmiteiros-eletricos1/',
         img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/marmiteiro-eletrico-12-marmitas-9-photoroom-7c71f99354488f0f9317823253841600-320-0.webp'
+      },
+      {
+        nome: 'Acessórios',
+        url: 'https://www.jbceletro.com.br/acessorios-2zq8k/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/tampa-dobra-1-c216527078a41ad33017970011826467-320-0.webp'
+      },
+      {
+        nome: 'Gaveteiros',
+        url: 'https://www.jbceletro.com.br/gaveteiros-u2jlr/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/5-8aecb908f20df38e3017828622003414-320-0.webp'
       }
     ];
 
