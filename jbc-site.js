@@ -98,6 +98,38 @@
       '  font-weight: 400;',
       '  color: #333333;',
       '}',
+      '/* Estrelas de avaliação clicáveis na página do produto */',
+      '.jbc-rating-badge {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 6px;',
+      '  margin: 0 0 10px 0;',
+      '  padding: 0;',
+      '  background: none;',
+      '  border: none;',
+      '  cursor: pointer;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  text-decoration: none;',
+      '}',
+      '.jbc-rating-badge:hover .jbc-rating-count {',
+      '  text-decoration: underline;',
+      '}',
+      '.jbc-rating-stars {',
+      '  color: #f59e0b;',
+      '  font-size: 16px;',
+      '  letter-spacing: 1px;',
+      '  line-height: 1;',
+      '}',
+      '.jbc-rating-score {',
+      '  font-size: 14px;',
+      '  font-weight: 600;',
+      '  color: #1e293b;',
+      '}',
+      '.jbc-rating-count {',
+      '  font-size: 13px;',
+      '  font-weight: 400;',
+      '  color: #64748b;',
+      '}',
       '@media (max-width: 767px) {',
       '  .pix-detail-block .pix-custom-value { font-size: 26px !important; }',
       '  .pix-detail-block .pix-custom-suffix { font-size: 14px !important; }',
@@ -222,9 +254,44 @@
       '<div class="pix-custom-line2">' + linha2 + '</div>';
   }
 
+  function aplicarEstrelasAvaliacao() {
+    var secaoAvaliacoes = document.getElementById('avaliacoes-shopee');
+    if (!secaoAvaliacoes) return;
+    if (document.querySelector('.jbc-rating-badge')) return;
+
+    var precoEl = document.getElementById('price_display');
+    if (!precoEl) return;
+
+    var container = precoEl.closest('[data-store^="product-price-"]') || precoEl.parentNode.parentNode;
+    if (!container || !container.parentNode) return;
+
+    // Extrai a nota (ex: 4.9) e quantidade (ex: 277) direto do bloco de avaliações
+    var textoSecao = secaoAvaliacoes.textContent || '';
+    var matchNota = textoSecao.match(/(\d[.,]\d)\s*\/\s*5/);
+    var matchQtd = textoSecao.match(/(\d+)\s*avalia/i);
+
+    var nota = matchNota ? matchNota[1].replace(',', '.') : '5.0';
+    var qtdTexto = matchQtd ? '(' + matchQtd[1] + ' avaliações)' : '(Ver avaliações)';
+
+    var badge = document.createElement('button');
+    badge.type = 'button';
+    badge.className = 'jbc-rating-badge';
+    badge.innerHTML =
+      '<span class="jbc-rating-stars">★★★★★</span>' +
+      '<span class="jbc-rating-score">' + nota + '</span>' +
+      '<span class="jbc-rating-count">' + qtdTexto + '</span>';
+
+    badge.addEventListener('click', function () {
+      secaoAvaliacoes.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    container.parentNode.insertBefore(badge, container);
+  }
+
   function aplicarTudo() {
     aplicarPrecoPix();
     aplicarPrecoPixDetalhe();
+    aplicarEstrelasAvaliacao();
   }
 
   aplicarTudo();
