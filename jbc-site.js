@@ -390,6 +390,98 @@
       '.jbc-benefit-text {',
       '  flex: 1;',
       '}',
+      '/* Menu clicável em abas (1, 2, 3) para Fogões Industriais */',
+      '.jbc-tabs-box {',
+      '  margin: 0 0 24px 0;',
+      '  background: #ffffff;',
+      '  border: 1px solid #e2e8f0;',
+      '  border-radius: 12px;',
+      '  overflow: hidden;',
+      '  font-family: "Montserrat", sans-serif;',
+      '}',
+      '.jbc-tabs-nav {',
+      '  display: flex;',
+      '  background: #F3F4F6;',
+      '  border-bottom: 1px solid #e2e8f0;',
+      '  overflow-x: auto;',
+      '  scrollbar-width: none;',
+      '}',
+      '.jbc-tabs-nav::-webkit-scrollbar {',
+      '  display: none;',
+      '}',
+      '.jbc-tab-btn {',
+      '  flex: 1 1 auto;',
+      '  white-space: nowrap;',
+      '  padding: 12px 14px;',
+      '  background: transparent;',
+      '  border: none;',
+      '  border-bottom: 2.5px solid transparent;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  font-size: 13px;',
+      '  font-weight: 500;',
+      '  color: #475569;',
+      '  cursor: pointer;',
+      '  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;',
+      '}',
+      '.jbc-tab-btn:hover {',
+      '  color: #0f172a;',
+      '  background: rgba(255, 255, 255, 0.6);',
+      '}',
+      '.jbc-tab-btn.is-active {',
+      '  color: #9C702F;',
+      '  font-weight: 600;',
+      '  background: #ffffff;',
+      '  border-bottom-color: #9C702F;',
+      '}',
+      '.jbc-tab-panel {',
+      '  display: none;',
+      '  padding: 16px;',
+      '  font-size: 14px;',
+      '  line-height: 1.5;',
+      '  color: #1e293b;',
+      '}',
+      '.jbc-tab-panel.is-active {',
+      '  display: block;',
+      '}',
+      '.jbc-spec-list {',
+      '  list-style: none;',
+      '  margin: 0;',
+      '  padding: 0;',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  gap: 8px;',
+      '}',
+      '.jbc-spec-list li {',
+      '  display: flex;',
+      '  align-items: flex-start;',
+      '  gap: 8px;',
+      '  padding: 8px 10px;',
+      '  background: #F9FAFB;',
+      '  border-radius: 8px;',
+      '  font-size: 13.5px;',
+      '}',
+      '.jbc-spec-dot {',
+      '  flex: 0 0 auto;',
+      '  font-weight: 700;',
+      '  color: #008060;',
+      '}',
+      '.jbc-spec-warn {',
+      '  flex: 0 0 auto;',
+      '  font-weight: 700;',
+      '  color: #b45309;',
+      '}',
+      '@media (max-width: 767px) {',
+      '  .jbc-tab-btn {',
+      '    font-size: 12px;',
+      '    padding: 10px 12px;',
+      '  }',
+      '  .jbc-tab-panel {',
+      '    padding: 12px;',
+      '  }',
+      '  .jbc-spec-list li {',
+      '    font-size: 12.5px;',
+      '  }',
+      '}',
       '@media (max-width: 767px) {',
       '  .jbc-cat-carousel-section {',
       '    padding: 14px 0 4px 0;',
@@ -829,6 +921,81 @@
     form.classList.add('jbc-reordered');
   }
 
+  function aplicarMenuAbasFogao() {
+    if (document.getElementById('jbc-fogao-tabs')) return;
+    var nomeEl = document.getElementById('product-name');
+    if (!nomeEl) return;
+
+    var urlAtual = (window.location.href || '').toLowerCase();
+    var nomeProduto = (nomeEl.textContent || '').toLowerCase();
+    var breadcrumbsEl = document.querySelector('.breadcrumbs, [data-store="breadcrumbs"]');
+    var textoBreadcrumbs = breadcrumbsEl ? (breadcrumbsEl.textContent || '').toLowerCase() : '';
+
+    var ehFogao = /fog[aã]o|fog[oõ]es/.test(nomeProduto) ||
+                  /fogoes-industriais|fogao/.test(urlAtual) ||
+                  /fog[oõ]es/.test(textoBreadcrumbs);
+    if (!ehFogao) return;
+
+    var desc = document.querySelector('.product-description .user-content') || document.querySelector('.user-content');
+    if (!desc) return;
+
+    var box = document.createElement('div');
+    box.id = 'jbc-fogao-tabs';
+    box.className = 'jbc-tabs-box';
+    box.innerHTML =
+      '<div class="jbc-tabs-nav" role="tablist">' +
+        '<button type="button" class="jbc-tab-btn is-active" data-tab="1">1. Informações Básicas</button>' +
+        '<button type="button" class="jbc-tab-btn" data-tab="2">2. Itens Inclusos</button>' +
+        '<button type="button" class="jbc-tab-btn" data-tab="3">3. Instruções</button>' +
+      '</div>' +
+      '<div class="jbc-tab-panel is-active" data-panel="1">' +
+        '<ul class="jbc-spec-list">' +
+          '<li><span class="jbc-spec-dot">•</span><span><strong>Modelo:</strong> Alta Pressão</span></li>' +
+          '<li><span class="jbc-spec-dot">•</span><span><strong>Cor:</strong> Preta</span></li>' +
+          '<li><span class="jbc-spec-dot">•</span><span><strong>Medidas:</strong> Larg 70 x Comp 70 x Altura 80 cm</span></li>' +
+          '<li><span class="jbc-spec-dot">•</span><span><strong>Benefícios:</strong> Chamas Super Fortes. Ideal para Cozinha em Grande Escala.</span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="jbc-tab-panel" data-panel="2">' +
+        '<ul class="jbc-spec-list">' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Mangueira e Registro</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Coletor de Gordura</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Pés de Borracha</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Grelhas Removíveis</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Paneleiro</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Chapa de Lanche</span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="jbc-tab-panel" data-panel="3">' +
+        '<ul class="jbc-spec-list">' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Enviamos testado e regulado.</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Fácil montagem e regulagem.</span></li>' +
+          '<li><span class="jbc-spec-dot">✓</span><span>Material de Aço Carbono e Pintura Eletroestática garantem boa durabilidade.</span></li>' +
+          '<li><span class="jbc-spec-warn">⚠</span><span>Não usar no gás de rua ou sem cilindro de baixa pressão.</span></li>' +
+          '<li><span class="jbc-spec-warn">⚠</span><span>Não trocar mangueira de alta pressão (preta) por mangueira de baixa pressão (amarela).</span></li>' +
+          '<li><span class="jbc-spec-warn">⚠</span><span>Comprar uma única unidade por pedido.</span></li>' +
+        '</ul>' +
+      '</div>';
+
+    var botoes = box.querySelectorAll('.jbc-tab-btn');
+    var paineis = box.querySelectorAll('.jbc-tab-panel');
+    for (var i = 0; i < botoes.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var alvo = btn.getAttribute('data-tab');
+          for (var j = 0; j < botoes.length; j++) {
+            botoes[j].classList.toggle('is-active', botoes[j].getAttribute('data-tab') === alvo);
+          }
+          for (var k = 0; k < paineis.length; k++) {
+            paineis[k].classList.toggle('is-active', paineis[k].getAttribute('data-panel') === alvo);
+          }
+        });
+      })(botoes[i]);
+    }
+
+    desc.insertBefore(box, desc.firstChild);
+  }
+
   function aplicarTudo() {
     aplicarCarrosselCategorias();
     aplicarPrecoPix();
@@ -837,6 +1004,7 @@
     aplicarEstrelasVitrine();
     aplicarIconesDescricao();
     reorganizarPaginaProduto();
+    aplicarMenuAbasFogao();
   }
 
   aplicarTudo();
