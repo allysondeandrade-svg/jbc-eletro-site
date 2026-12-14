@@ -19,6 +19,85 @@
       '.js-item-product.has-pix-custom .item-price-container {',
       '  display: none !important;',
       '}',
+      '/* Oculta a frase antiga "PREÇO É O NOSSO FORTE!" no cabeçalho desktop */',
+      '.js-head-logo::after {',
+      '  content: none !important;',
+      '  display: none !important;',
+      '}',
+      '/* Faixa de Benefícios JBC (somente Desktop) */',
+      '.jbc-benefits-bar {',
+      '  display: none;',
+      '}',
+      '@media (min-width: 769px) {',
+      '  .jbc-benefits-bar {',
+      '    display: block;',
+      '    width: 100%;',
+      '    background: linear-gradient(90deg, #0b0b0b 0%, #161410 50%, #0b0b0b 100%);',
+      '    border-top: 1px solid rgba(212, 175, 55, 0.25);',
+      '    border-bottom: 1px solid rgba(212, 175, 55, 0.25);',
+      '    padding: 12px 24px;',
+      '    font-family: "Montserrat", sans-serif;',
+      '  }',
+      '  .jbc-benefits-grid {',
+      '    max-width: 1280px;',
+      '    margin: 0 auto;',
+      '    display: grid;',
+      '    grid-template-columns: repeat(4, 1fr);',
+      '    align-items: center;',
+      '    gap: 16px;',
+      '  }',
+      '  .jbc-benefit-col {',
+      '    display: flex;',
+      '    align-items: center;',
+      '    justify-content: center;',
+      '    gap: 12px;',
+      '    padding: 4px 10px;',
+      '    position: relative;',
+      '  }',
+      '  .jbc-benefit-col:not(:last-child)::after {',
+      '    content: "";',
+      '    position: absolute;',
+      '    right: -8px;',
+      '    top: 15%;',
+      '    height: 70%;',
+      '    width: 1px;',
+      '    background: rgba(212, 175, 55, 0.22);',
+      '  }',
+      '  .jbc-benefit-col-icon {',
+      '    flex: 0 0 38px;',
+      '    width: 38px;',
+      '    height: 38px;',
+      '    border-radius: 10px;',
+      '    background: rgba(212, 175, 55, 0.1);',
+      '    border: 1px solid rgba(212, 175, 55, 0.35);',
+      '    color: #D4AF37;',
+      '    display: flex;',
+      '    align-items: center;',
+      '    justify-content: center;',
+      '  }',
+      '  .jbc-benefit-col-icon svg {',
+      '    width: 20px;',
+      '    height: 20px;',
+      '  }',
+      '  .jbc-benefit-col-text {',
+      '    display: flex;',
+      '    flex-direction: column;',
+      '    gap: 2px;',
+      '  }',
+      '  .jbc-benefit-col-title {',
+      '    font-size: 13px;',
+      '    font-weight: 700;',
+      '    color: #F5D77F;',
+      '    letter-spacing: 0.2px;',
+      '    line-height: 1.2;',
+      '  }',
+      '  .jbc-benefit-col-sub {',
+      '    font-size: 11px;',
+      '    font-weight: 400;',
+      '    color: #cbd5e1;',
+      '    line-height: 1.2;',
+      '  }',
+      '}',
       '/* Badge de desconto (ex: 11% OFF) mais compacta e moderna */',
       '.labels {',
       '  top: 8px !important;',
@@ -1013,7 +1092,59 @@
     }
   }
 
+  function aplicarFaixaBeneficiosDesktop() {
+    if (document.getElementById('jbc-benefits-bar')) return;
+    var header = document.querySelector('header.head-main, header');
+    if (!header || !header.parentNode) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'jbc-benefits-bar';
+    bar.className = 'jbc-benefits-bar';
+    bar.innerHTML =
+      '<div class="jbc-benefits-grid">' +
+        '<div class="jbc-benefit-col">' +
+          '<div class="jbc-benefit-col-icon">' +
+            '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2c.6 0 1.2.2 1.6.7l2.9 2.9c.3.3.2.8-.2.9-.8.2-1.5.6-2.1 1.2L12 10.1 9.8 7.9c-.6-.6-1.3-1-2.1-1.2-.4-.1-.5-.6-.2-.9l2.9-2.9c.4-.5 1-.7 1.6-.7zm0 19.6c-.6 0-1.2-.2-1.6-.7l-2.9-2.9c-.3-.3-.2-.8.2-.9.8-.2 1.5-.6 2.1-1.2l2.2-2.2 2.2 2.2c.6.6 1.3 1 2.1 1.2.4.1.5.6.2.9l-2.9 2.9c-.4.5-1 .7-1.6.7zM2.2 12c0-.6.2-1.2.7-1.6l2.9-2.9c.3-.3.8-.2.9.2.2.8.6 1.5 1.2 2.1L10.1 12l-2.2 2.2c-.6.6-1 1.3-1.2 2.1-.1.4-.6.5-.9.2l-2.9-2.9c-.5-.4-.7-1-.7-1.6zm19.6 0c0 .6-.2 1.2-.7 1.6l-2.9 2.9c-.3.3-.8.2-.9-.2-.2-.8-.6-1.5-1.2-2.1L13.9 12l2.2-2.2c.6-.6 1-1.3 1.2-2.1.1-.4.6-.5.9-.2l2.9 2.9c.5.4.7 1 .7 1.6z"/></svg>' +
+          '</div>' +
+          '<div class="jbc-benefit-col-text">' +
+            '<span class="jbc-benefit-col-title">5% OFF no Pix</span>' +
+            '<span class="jbc-benefit-col-sub">Desconto automático à vista</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="jbc-benefit-col">' +
+          '<div class="jbc-benefit-col-icon">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' +
+          '</div>' +
+          '<div class="jbc-benefit-col-text">' +
+            '<span class="jbc-benefit-col-title">Até 3x sem juros</span>' +
+            '<span class="jbc-benefit-col-sub">No cartão de crédito</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="jbc-benefit-col">' +
+          '<div class="jbc-benefit-col-icon">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>' +
+          '</div>' +
+          '<div class="jbc-benefit-col-text">' +
+            '<span class="jbc-benefit-col-title">Envio para todo o Brasil</span>' +
+            '<span class="jbc-benefit-col-sub">Entrega rápida e segura</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="jbc-benefit-col">' +
+          '<div class="jbc-benefit-col-icon">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' +
+          '</div>' +
+          '<div class="jbc-benefit-col-text">' +
+            '<span class="jbc-benefit-col-title">Equipamentos Testados</span>' +
+            '<span class="jbc-benefit-col-sub">Qualidade e garantia JBC</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    header.parentNode.insertBefore(bar, header.nextSibling);
+  }
+
   function aplicarTudo() {
+    aplicarFaixaBeneficiosDesktop();
     aplicarCarrosselCategorias();
     aplicarPrecoPix();
     aplicarPrecoPixDetalhe();
