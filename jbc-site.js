@@ -130,6 +130,26 @@
       '  font-weight: 400;',
       '  color: #64748b;',
       '}',
+      '/* Estrelas na vitrine / tela inicial */',
+      '.jbc-card-rating {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 4px;',
+      '  margin: 4px 0 0 0;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  text-decoration: none;',
+      '}',
+      '.jbc-card-rating-stars {',
+      '  color: #f59e0b;',
+      '  font-size: 13px;',
+      '  letter-spacing: 0.5px;',
+      '  line-height: 1;',
+      '}',
+      '.jbc-card-rating-text {',
+      '  font-size: 11px;',
+      '  font-weight: 500;',
+      '  color: #64748b;',
+      '}',
       '@media (max-width: 767px) {',
       '  .pix-detail-block .pix-custom-value { font-size: 26px !important; }',
       '  .pix-detail-block .pix-custom-suffix { font-size: 14px !important; }',
@@ -288,10 +308,69 @@
     container.parentNode.insertBefore(badge, container);
   }
 
+  function renderizarEstrelasCard(card, url, dados) {
+    if (!dados || !dados.nota || card.querySelector('.jbc-card-rating')) return;
+    var blocoPix = card.querySelector('.pix-custom-block');
+    if (!blocoPix || !blocoPix.parentNode) return;
+
+    var link = document.createElement('a');
+    link.className = 'jbc-card-rating';
+    link.href = url + '#avaliacoes-shopee';
+    link.innerHTML =
+      '<span class="jbc-card-rating-stars">★★★★★</span>' +
+      '<span class="jbc-card-rating-text">' + dados.nota + (dados.qtd ? ' (' + dados.qtd + ')' : '') + '</span>';
+
+    blocoPix.parentNode.insertBefore(link, blocoPix);
+  }
+
+  function aplicarEstrelasVitrine() {
+    var cards = document.querySelectorAll('.js-item-product');
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        if (card.getAttribute('data-jbc-rating-checked')) return;
+        var linkEl = card.querySelector('a[href*="/produtos/"]');
+        if (!linkEl) return;
+
+        var url = linkEl.href.split('#')[0].split('?')[0];
+        card.setAttribute('data-jbc-rating-checked', '1');
+
+        var cacheKey = 'jbc_rating_' + url;
+        try {
+          var cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            renderizarEstrelasCard(card, url, JSON.parse(cached));
+            return;
+          }
+        } catch (e) {}
+
+        fetch(url)
+          .then(function (res) { return res.text(); })
+          .then(function (html) {
+            var idx = html.indexOf('id="avaliacoes-shopee"');
+            if (idx === -1) {
+              try { sessionStorage.setItem(cacheKey, JSON.stringify({ nota: null })); } catch (e) {}
+              return;
+            }
+            var trecho = html.substring(idx, idx + 1500);
+            var matchNota = trecho.match(/(\d[.,]\d)\s*\/\s*5/);
+            var matchQtd = trecho.match(/(\d+)\s*avalia/i);
+            var dados = {
+              nota: matchNota ? matchNota[1].replace(',', '.') : '5.0',
+              qtd: matchQtd ? matchQtd[1] : ''
+            };
+            try { sessionStorage.setItem(cacheKey, JSON.stringify(dados)); } catch (e) {}
+            renderizarEstrelasCard(card, url, dados);
+          })
+          .catch(function () {});
+      })(cards[i]);
+    }
+  }
+
   function aplicarTudo() {
     aplicarPrecoPix();
     aplicarPrecoPixDetalhe();
     aplicarEstrelasAvaliacao();
+    aplicarEstrelasVitrine();
   }
 
   aplicarTudo();
