@@ -342,6 +342,39 @@
       '  color: #1e293b;',
       '  line-height: 1.2;',
       '}',
+      '/* Padronização de benefícios com ícones na descrição do produto */',
+      '.jbc-benefit-item {',
+      '  display: flex !important;',
+      '  align-items: center;',
+      '  gap: 12px;',
+      '  padding: 10px 12px;',
+      '  margin: 0 0 8px 0 !important;',
+      '  background: #F9FAFB;',
+      '  border: 1px solid #F3F4F6;',
+      '  border-radius: 10px;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  font-size: 14px;',
+      '  line-height: 1.4;',
+      '  color: #1e293b;',
+      '}',
+      '.jbc-benefit-icon {',
+      '  flex: 0 0 36px;',
+      '  width: 36px;',
+      '  height: 36px;',
+      '  border-radius: 8px;',
+      '  background: #F3F4F6;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  color: #9C702F;',
+      '}',
+      '.jbc-benefit-icon svg {',
+      '  width: 20px;',
+      '  height: 20px;',
+      '}',
+      '.jbc-benefit-text {',
+      '  flex: 1;',
+      '}',
       '@media (max-width: 767px) {',
       '  .jbc-cat-carousel-section {',
       '    padding: 14px 0 4px 0;',
@@ -690,12 +723,78 @@
     alvo.parentNode.insertBefore(section, alvo);
   }
 
+  function obterIconeBeneficio(texto) {
+    var t = (texto || '').toLowerCase();
+    // Queimador com fogo (Chamas / Queimador / Fogo / Gás)
+    if (/(chama|queimador|fogo|aquec|alta press)/.test(t) && !/(mangueira|botij|gordura|coletor)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 2.5 3 4 3 7a3 3 0 1 1-6 0c0-1.5.8-2.8 1.5-3.8C11 6.5 12 4.5 12 2z"/><path d="M6 14h12"/><path d="M4 17h16"/><path d="M7 17v3M17 17v3"/></svg>';
+    }
+    // Mangueira / Botijão / Registro / Gás
+    if (/(mangueira|botij|registro|gás|gas)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="4"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M10 3h4"/><path d="M7 13h10"/></svg>';
+    }
+    // Coletor de gordura / Limpeza / Bandeja
+    if (/(gordura|limpeza|limpar|coletor|higien)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>';
+    }
+    // Paneleiro / Espaço / Apoio / Prateleira / Gaveta
+    if (/(paneleiro|espaço|apoiar|prateleira|gaveta|organiza)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="13" width="18" height="5" rx="1"/><path d="M6 9v4M18 9v4M6 18v2M18 18v2"/></svg>';
+    }
+    // Grelha / Removível / Cuba / Cesto
+    if (/(grelha|remov|cuba|cesto|bandeja)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>';
+    }
+    // Vídeo / Montagem / Tutorial
+    if (/(vídeo|video|montagem|instala)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>';
+    }
+    // Testado / Regulado / Garantia / Qualidade
+    if (/(testado|regulado|garantia|qualidade|certific)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+    }
+    // Aço / Inox / Pintura / Durabilidade / Resistente
+    if (/(aço|aco|inox|pintura|durabilidade|resist|material|ferro)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    }
+    // Elétrico / Termostato / Temperatura / Potência / Volts
+    if (/(elétric|eletric|termostato|temperatura|potência|potencia|110v|220v|bivolt|watts)/.test(t)) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+    }
+    // Padrão (check suave)
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  }
+
+  function aplicarIconesDescricao() {
+    var descricoes = document.querySelectorAll('.product-description .user-content, .user-content');
+    for (var d = 0; d < descricoes.length; d++) {
+      var desc = descricoes[d];
+      var paragrafos = desc.querySelectorAll('p');
+      for (var i = 0; i < paragrafos.length; i++) {
+        var p = paragrafos[i];
+        if (p.closest('#avaliacoes-shopee') || p.classList.contains('jbc-benefit-item')) continue;
+
+        var texto = (p.textContent || '').trim();
+        if (!/^[-•]\s+/.test(texto)) continue;
+
+        var textoLimpo = texto.replace(/^[-•]\s+/, '').trim();
+        if (!textoLimpo) continue;
+
+        p.classList.add('jbc-benefit-item');
+        p.innerHTML =
+          '<span class="jbc-benefit-icon">' + obterIconeBeneficio(textoLimpo) + '</span>' +
+          '<span class="jbc-benefit-text">' + textoLimpo + '</span>';
+      }
+    }
+  }
+
   function aplicarTudo() {
     aplicarCarrosselCategorias();
     aplicarPrecoPix();
     aplicarPrecoPixDetalhe();
     aplicarEstrelasAvaliacao();
     aplicarEstrelasVitrine();
+    aplicarIconesDescricao();
   }
 
   aplicarTudo();
