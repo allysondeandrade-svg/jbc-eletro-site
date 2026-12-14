@@ -130,7 +130,7 @@
       '  display: none !important;',
       '}',
       '.pix-detail-block {',
-      '  margin: 4px 0 12px 0;',
+      '  margin: 0 0 10px 0;',
       '  text-align: left;',
       '  line-height: 1.25;',
       '  font-family: "Montserrat", sans-serif;',
@@ -205,6 +205,21 @@
       '.js-quantity .form-control {',
       '  border-radius: 10px !important;',
       '}',
+      '.btn-variant,',
+      '.js-insta-variant {',
+      '  border-radius: 10px !important;',
+      '  font-family: "Montserrat", sans-serif !important;',
+      '}',
+      '#product_form.jbc-reordered {',
+      '  margin-top: 6px !important;',
+      '  padding-top: 0 !important;',
+      '}',
+      '.jbc-buy-row-top {',
+      '  margin-bottom: 16px !important;',
+      '}',
+      '.jbc-payments-after-cep {',
+      '  margin-top: 16px !important;',
+      '}',
       '@media (max-width: 767px) {',
       '  .page-header[data-store="page-title"] {',
       '    padding: 10px 0 !important;',
@@ -219,7 +234,7 @@
       '  display: inline-flex;',
       '  align-items: center;',
       '  gap: 6px;',
-      '  margin: 0 0 10px 0;',
+      '  margin: 0 0 2px 0;',
       '  padding: 0;',
       '  background: none;',
       '  border: none;',
@@ -788,6 +803,32 @@
     }
   }
 
+  function reorganizarPaginaProduto() {
+    var form = document.getElementById('product_form');
+    if (!form || form.classList.contains('jbc-reordered')) return;
+
+    // 1. Move a linha do botão Comprar para cima das variações (logo abaixo do preço)
+    var buyBtn = form.querySelector('[data-store="product-buy-button"]');
+    var variants = form.querySelector('.js-product-variants');
+    if (buyBtn && variants && variants.parentNode === form) {
+      var buyRow = buyBtn.closest('.form-row') || buyBtn.closest('.row') || buyBtn.parentNode;
+      if (buyRow && buyRow.parentNode === form) {
+        buyRow.classList.add('jbc-buy-row-top');
+        form.insertBefore(buyRow, variants);
+      }
+    }
+
+    // 2. Move "VER MEIOS DE PAGAMENTO" para depois do bloco de CEP
+    var payments = document.querySelector('.js-product-payments-container');
+    var shipping = document.getElementById('product-shipping-container') || document.querySelector('.js-shipping-calculator-container');
+    if (payments && shipping && shipping.parentNode) {
+      payments.classList.add('jbc-payments-after-cep');
+      shipping.parentNode.insertBefore(payments, shipping.nextSibling);
+    }
+
+    form.classList.add('jbc-reordered');
+  }
+
   function aplicarTudo() {
     aplicarCarrosselCategorias();
     aplicarPrecoPix();
@@ -795,6 +836,7 @@
     aplicarEstrelasAvaliacao();
     aplicarEstrelasVitrine();
     aplicarIconesDescricao();
+    reorganizarPaginaProduto();
   }
 
   aplicarTudo();
