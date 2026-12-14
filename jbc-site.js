@@ -227,12 +227,13 @@
     aplicarPrecoPixDetalhe();
   }
 
+  aplicarTudo();
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', aplicarTudo);
-  } else {
-    aplicarTudo();
   }
 
+  setTimeout(aplicarTudo, 300);
   setTimeout(aplicarTudo, 1000);
 
   if (typeof MutationObserver !== 'undefined') {
