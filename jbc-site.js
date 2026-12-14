@@ -390,95 +390,112 @@
       '.jbc-benefit-text {',
       '  flex: 1;',
       '}',
-      '/* Menu clicável em abas (1, 2, 3) para Fogões Industriais */',
-      '.jbc-tabs-box {',
-      '  margin: 0 0 24px 0;',
-      '  background: #ffffff;',
-      '  border: 1px solid #e2e8f0;',
-      '  border-radius: 12px;',
-      '  overflow: hidden;',
+      '/* Menu Sanfona (Accordion) clicável na descrição do produto */',
+      '.jbc-acc-group {',
+      '  margin: 0 0 12px 0;',
       '  font-family: "Montserrat", sans-serif;',
       '}',
-      '.jbc-tabs-nav {',
+      '.jbc-acc-header {',
+      '  width: 100%;',
       '  display: flex;',
-      '  background: #F3F4F6;',
-      '  border-bottom: 1px solid #e2e8f0;',
-      '  overflow-x: auto;',
-      '  scrollbar-width: none;',
-      '}',
-      '.jbc-tabs-nav::-webkit-scrollbar {',
-      '  display: none;',
-      '}',
-      '.jbc-tab-btn {',
-      '  flex: 1 1 auto;',
-      '  white-space: nowrap;',
+      '  align-items: center;',
+      '  justify-content: space-between;',
+      '  gap: 12px;',
       '  padding: 12px 14px;',
-      '  background: transparent;',
-      '  border: none;',
-      '  border-bottom: 2.5px solid transparent;',
-      '  font-family: "Montserrat", sans-serif;',
-      '  font-size: 13px;',
-      '  font-weight: 500;',
-      '  color: #475569;',
+      '  background: #F3F4F6;',
+      '  border: 1.5px solid transparent;',
+      '  border-radius: 10px;',
       '  cursor: pointer;',
-      '  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;',
-      '}',
-      '.jbc-tab-btn:hover {',
-      '  color: #0f172a;',
-      '  background: rgba(255, 255, 255, 0.6);',
-      '}',
-      '.jbc-tab-btn.is-active {',
-      '  color: #9C702F;',
-      '  font-weight: 600;',
-      '  background: #ffffff;',
-      '  border-bottom-color: #9C702F;',
-      '}',
-      '.jbc-tab-panel {',
-      '  display: none;',
-      '  padding: 16px;',
+      '  text-align: left;',
+      '  font-family: "Montserrat", sans-serif;',
       '  font-size: 14px;',
-      '  line-height: 1.5;',
+      '  font-weight: 600;',
       '  color: #1e293b;',
+      '  transition: border-color 0.2s ease, background-color 0.2s ease;',
       '}',
-      '.jbc-tab-panel.is-active {',
+      '.jbc-acc-header:hover,',
+      '.jbc-acc-group.is-open .jbc-acc-header {',
+      '  border-color: #9C702F;',
+      '  background: #FAF7F2;',
+      '}',
+      '.jbc-acc-header-left {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 10px;',
+      '}',
+      '.jbc-acc-header-icon {',
+      '  flex: 0 0 32px;',
+      '  width: 32px;',
+      '  height: 32px;',
+      '  border-radius: 8px;',
+      '  background: #ffffff;',
+      '  color: #9C702F;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '}',
+      '.jbc-acc-header-icon svg {',
+      '  width: 18px;',
+      '  height: 18px;',
+      '}',
+      '.jbc-acc-chevron {',
+      '  flex: 0 0 20px;',
+      '  width: 20px;',
+      '  height: 20px;',
+      '  color: #64748b;',
+      '  transition: transform 0.2s ease, color 0.2s ease;',
+      '}',
+      '.jbc-acc-group.is-open .jbc-acc-chevron {',
+      '  transform: rotate(180deg);',
+      '  color: #9C702F;',
+      '}',
+      '.jbc-acc-body {',
+      '  display: none;',
+      '  padding: 8px 0 2px 16px;',
+      '}',
+      '.jbc-acc-group.is-open .jbc-acc-body {',
       '  display: block;',
       '}',
-      '.jbc-spec-list {',
-      '  list-style: none;',
-      '  margin: 0;',
-      '  padding: 0;',
+      '.jbc-acc-subitem {',
       '  display: flex;',
-      '  flex-direction: column;',
-      '  gap: 8px;',
-      '}',
-      '.jbc-spec-list li {',
-      '  display: flex;',
-      '  align-items: flex-start;',
-      '  gap: 8px;',
-      '  padding: 8px 10px;',
+      '  align-items: center;',
+      '  gap: 10px;',
+      '  padding: 9px 12px;',
+      '  margin-bottom: 6px;',
       '  background: #F9FAFB;',
-      '  border-radius: 8px;',
+      '  border: 1px solid #F3F4F6;',
+      '  border-radius: 10px;',
       '  font-size: 13.5px;',
+      '  line-height: 1.4;',
+      '  color: #1e293b;',
       '}',
-      '.jbc-spec-dot {',
-      '  flex: 0 0 auto;',
-      '  font-weight: 700;',
-      '  color: #008060;',
+      '.jbc-acc-subitem:last-child {',
+      '  margin-bottom: 0;',
       '}',
-      '.jbc-spec-warn {',
-      '  flex: 0 0 auto;',
-      '  font-weight: 700;',
-      '  color: #b45309;',
+      '.jbc-acc-subicon {',
+      '  flex: 0 0 28px;',
+      '  width: 28px;',
+      '  height: 28px;',
+      '  border-radius: 7px;',
+      '  background: #F3F4F6;',
+      '  color: #9C702F;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '}',
+      '.jbc-acc-subicon svg {',
+      '  width: 16px;',
+      '  height: 16px;',
       '}',
       '@media (max-width: 767px) {',
-      '  .jbc-tab-btn {',
-      '    font-size: 12px;',
+      '  .jbc-acc-header {',
+      '    font-size: 13.5px;',
       '    padding: 10px 12px;',
       '  }',
-      '  .jbc-tab-panel {',
-      '    padding: 12px;',
+      '  .jbc-acc-body {',
+      '    padding-left: 12px;',
       '  }',
-      '  .jbc-spec-list li {',
+      '  .jbc-acc-subitem {',
       '    font-size: 12.5px;',
       '  }',
       '}',
@@ -921,79 +938,71 @@
     form.classList.add('jbc-reordered');
   }
 
-  function aplicarMenuAbasFogao() {
-    if (document.getElementById('jbc-fogao-tabs')) return;
-    var nomeEl = document.getElementById('product-name');
-    if (!nomeEl) return;
+  function aplicarSanfonaDescricao() {
+    var descricoes = document.querySelectorAll('.product-description .user-content, .user-content');
+    for (var d = 0; d < descricoes.length; d++) {
+      var desc = descricoes[d];
+      if (desc.getAttribute('data-jbc-acc-done')) continue;
 
-    var urlAtual = (window.location.href || '').toLowerCase();
-    var nomeProduto = (nomeEl.textContent || '').toLowerCase();
-    var breadcrumbsEl = document.querySelector('.breadcrumbs, [data-store="breadcrumbs"]');
-    var textoBreadcrumbs = breadcrumbsEl ? (breadcrumbsEl.textContent || '').toLowerCase() : '';
+      var filhos = Array.prototype.slice.call(desc.children);
+      var encontrouSanfona = false;
+      var grupoAtual = null;
 
-    var ehFogao = /fog[aã]o|fog[oõ]es/.test(nomeProduto) ||
-                  /fogoes-industriais|fogao/.test(urlAtual) ||
-                  /fog[oõ]es/.test(textoBreadcrumbs);
-    if (!ehFogao) return;
+      for (var i = 0; i < filhos.length; i++) {
+        var el = filhos[i];
+        if (el.id === 'avaliacoes-shopee' || el.closest('#avaliacoes-shopee')) continue;
 
-    var desc = document.querySelector('.product-description .user-content') || document.querySelector('.user-content');
-    if (!desc) return;
+        var texto = (el.textContent || '').trim();
+        var matchTitulo = texto.match(/^\[(.+)\]$/);
 
-    var box = document.createElement('div');
-    box.id = 'jbc-fogao-tabs';
-    box.className = 'jbc-tabs-box';
-    box.innerHTML =
-      '<div class="jbc-tabs-nav" role="tablist">' +
-        '<button type="button" class="jbc-tab-btn is-active" data-tab="1">1. Informações Básicas</button>' +
-        '<button type="button" class="jbc-tab-btn" data-tab="2">2. Itens Inclusos</button>' +
-        '<button type="button" class="jbc-tab-btn" data-tab="3">3. Instruções</button>' +
-      '</div>' +
-      '<div class="jbc-tab-panel is-active" data-panel="1">' +
-        '<ul class="jbc-spec-list">' +
-          '<li><span class="jbc-spec-dot">•</span><span><strong>Modelo:</strong> Alta Pressão</span></li>' +
-          '<li><span class="jbc-spec-dot">•</span><span><strong>Cor:</strong> Preta</span></li>' +
-          '<li><span class="jbc-spec-dot">•</span><span><strong>Medidas:</strong> Larg 70 x Comp 70 x Altura 80 cm</span></li>' +
-          '<li><span class="jbc-spec-dot">•</span><span><strong>Benefícios:</strong> Chamas Super Fortes. Ideal para Cozinha em Grande Escala.</span></li>' +
-        '</ul>' +
-      '</div>' +
-      '<div class="jbc-tab-panel" data-panel="2">' +
-        '<ul class="jbc-spec-list">' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Mangueira e Registro</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Coletor de Gordura</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Pés de Borracha</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Grelhas Removíveis</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Paneleiro</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Chapa de Lanche</span></li>' +
-        '</ul>' +
-      '</div>' +
-      '<div class="jbc-tab-panel" data-panel="3">' +
-        '<ul class="jbc-spec-list">' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Enviamos testado e regulado.</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Fácil montagem e regulagem.</span></li>' +
-          '<li><span class="jbc-spec-dot">✓</span><span>Material de Aço Carbono e Pintura Eletroestática garantem boa durabilidade.</span></li>' +
-          '<li><span class="jbc-spec-warn">⚠</span><span>Não usar no gás de rua ou sem cilindro de baixa pressão.</span></li>' +
-          '<li><span class="jbc-spec-warn">⚠</span><span>Não trocar mangueira de alta pressão (preta) por mangueira de baixa pressão (amarela).</span></li>' +
-          '<li><span class="jbc-spec-warn">⚠</span><span>Comprar uma única unidade por pedido.</span></li>' +
-        '</ul>' +
-      '</div>';
+        if (matchTitulo) {
+          encontrouSanfona = true;
+          var titulo = matchTitulo[1].trim();
+          var grupo = document.createElement('div');
+          grupo.className = 'jbc-acc-group';
 
-    var botoes = box.querySelectorAll('.jbc-tab-btn');
-    var paineis = box.querySelectorAll('.jbc-tab-panel');
-    for (var i = 0; i < botoes.length; i++) {
-      (function (btn) {
-        btn.addEventListener('click', function () {
-          var alvo = btn.getAttribute('data-tab');
-          for (var j = 0; j < botoes.length; j++) {
-            botoes[j].classList.toggle('is-active', botoes[j].getAttribute('data-tab') === alvo);
-          }
-          for (var k = 0; k < paineis.length; k++) {
-            paineis[k].classList.toggle('is-active', paineis[k].getAttribute('data-panel') === alvo);
-          }
-        });
-      })(botoes[i]);
+          var header = document.createElement('button');
+          header.type = 'button';
+          header.className = 'jbc-acc-header';
+          header.innerHTML =
+            '<span class="jbc-acc-header-left">' +
+              '<span class="jbc-acc-header-icon">' + obterIconeBeneficio(titulo) + '</span>' +
+              '<span>' + titulo + '</span>' +
+            '</span>' +
+            '<svg class="jbc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+          var body = document.createElement('div');
+          body.className = 'jbc-acc-body';
+
+          (function (g) {
+            header.addEventListener('click', function () {
+              g.classList.toggle('is-open');
+            });
+          })(grupo);
+
+          grupo.appendChild(header);
+          grupo.appendChild(body);
+          el.parentNode.insertBefore(grupo, el);
+          el.parentNode.removeChild(el);
+          grupoAtual = { grupo: grupo, body: body };
+        } else if (grupoAtual && /^[-•]\s+/.test(texto)) {
+          var textoLimpo = texto.replace(/^[-•]\s+/, '').trim();
+          var sub = document.createElement('div');
+          sub.className = 'jbc-acc-subitem';
+          sub.innerHTML =
+            '<span class="jbc-acc-subicon">' + obterIconeBeneficio(textoLimpo) + '</span>' +
+            '<span>' + textoLimpo + '</span>';
+          grupoAtual.body.appendChild(sub);
+          el.parentNode.removeChild(el);
+        } else if (texto !== '') {
+          grupoAtual = null;
+        }
+      }
+
+      if (encontrouSanfona) {
+        desc.setAttribute('data-jbc-acc-done', '1');
+      }
     }
-
-    desc.insertBefore(box, desc.firstChild);
   }
 
   function aplicarTudo() {
@@ -1002,9 +1011,9 @@
     aplicarPrecoPixDetalhe();
     aplicarEstrelasAvaliacao();
     aplicarEstrelasVitrine();
+    aplicarSanfonaDescricao();
     aplicarIconesDescricao();
     reorganizarPaginaProduto();
-    aplicarMenuAbasFogao();
   }
 
   aplicarTudo();
