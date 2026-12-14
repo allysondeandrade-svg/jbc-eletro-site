@@ -309,6 +309,10 @@
       '.jbc-cat-carousel-track::-webkit-scrollbar {',
       '  display: none;',
       '}',
+      '@keyframes jbcCatDropIn {',
+      '  from { opacity: 0; transform: translateY(-12px); }',
+      '  to { opacity: 1; transform: translateY(0); }',
+      '}',
       '.jbc-cat-item {',
       '  flex: 0 0 auto;',
       '  width: 108px;',
@@ -318,6 +322,8 @@
       '  text-align: center;',
       '  text-decoration: none !important;',
       '  scroll-snap-align: start;',
+      '  opacity: 0;',
+      '  animation: jbcCatDropIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;',
       '  transition: transform 0.2s ease;',
       '}',
       '.jbc-cat-item:hover,',
@@ -834,8 +840,9 @@
     var html = '<div class="container"><div class="jbc-cat-carousel-track">';
     for (var i = 0; i < categorias.length; i++) {
       var cat = categorias[i];
+      var delay = (i * 0.045).toFixed(3);
       html +=
-        '<a class="jbc-cat-item" href="' + cat.url + '">' +
+        '<a class="jbc-cat-item" href="' + cat.url + '" style="animation-delay:' + delay + 's">' +
           '<div class="jbc-cat-circle">' +
             '<img src="' + cat.img + '" alt="' + cat.nome + '" loading="lazy">' +
           '</div>' +
