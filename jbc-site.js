@@ -24,51 +24,54 @@
       '  content: none !important;',
       '  display: none !important;',
       '}',
-      '/* Faixa de Benefícios JBC (somente Desktop) */',
+      '/* Faixa de Benefícios JBC no centro do cabeçalho (somente Desktop) */',
       '.jbc-benefits-bar {',
       '  display: none;',
       '}',
-      '@media (min-width: 769px) {',
+      '@media (min-width: 992px) {',
+      '  .js-head-logo {',
+      '    position: relative !important;',
+      '  }',
       '  .jbc-benefits-bar {',
-      '    display: block;',
-      '    width: 100%;',
-      '    background: linear-gradient(90deg, #0b0b0b 0%, #161410 50%, #0b0b0b 100%);',
-      '    border-top: 1px solid rgba(212, 175, 55, 0.25);',
-      '    border-bottom: 1px solid rgba(212, 175, 55, 0.25);',
-      '    padding: 12px 24px;',
+      '    display: flex;',
+      '    align-items: center;',
+      '    justify-content: center;',
+      '    position: absolute;',
+      '    top: 50%;',
+      '    left: 50%;',
+      '    transform: translate(-50%, -50%);',
+      '    z-index: 5;',
       '    font-family: "Montserrat", sans-serif;',
+      '    pointer-events: none;',
       '  }',
       '  .jbc-benefits-grid {',
-      '    max-width: 1280px;',
-      '    margin: 0 auto;',
-      '    display: grid;',
-      '    grid-template-columns: repeat(4, 1fr);',
+      '    display: flex;',
       '    align-items: center;',
-      '    gap: 16px;',
+      '    gap: 20px;',
+      '    white-space: nowrap;',
       '  }',
       '  .jbc-benefit-col {',
       '    display: flex;',
       '    align-items: center;',
-      '    justify-content: center;',
-      '    gap: 12px;',
-      '    padding: 4px 10px;',
+      '    gap: 8px;',
+      '    padding: 0 4px;',
       '    position: relative;',
       '  }',
       '  .jbc-benefit-col:not(:last-child)::after {',
       '    content: "";',
       '    position: absolute;',
-      '    right: -8px;',
+      '    right: -10px;',
       '    top: 15%;',
       '    height: 70%;',
       '    width: 1px;',
-      '    background: rgba(212, 175, 55, 0.22);',
+      '    background: rgba(212, 175, 55, 0.28);',
       '  }',
       '  .jbc-benefit-col-icon {',
-      '    flex: 0 0 38px;',
-      '    width: 38px;',
-      '    height: 38px;',
-      '    border-radius: 10px;',
-      '    background: rgba(212, 175, 55, 0.1);',
+      '    flex: 0 0 32px;',
+      '    width: 32px;',
+      '    height: 32px;',
+      '    border-radius: 8px;',
+      '    background: rgba(212, 175, 55, 0.12);',
       '    border: 1px solid rgba(212, 175, 55, 0.35);',
       '    color: #D4AF37;',
       '    display: flex;',
@@ -76,23 +79,24 @@
       '    justify-content: center;',
       '  }',
       '  .jbc-benefit-col-icon svg {',
-      '    width: 20px;',
-      '    height: 20px;',
+      '    width: 16px;',
+      '    height: 16px;',
       '  }',
       '  .jbc-benefit-col-text {',
       '    display: flex;',
       '    flex-direction: column;',
-      '    gap: 2px;',
+      '    gap: 1px;',
+      '    text-align: left;',
       '  }',
       '  .jbc-benefit-col-title {',
-      '    font-size: 13px;',
+      '    font-size: 12px;',
       '    font-weight: 700;',
       '    color: #F5D77F;',
       '    letter-spacing: 0.2px;',
       '    line-height: 1.2;',
       '  }',
       '  .jbc-benefit-col-sub {',
-      '    font-size: 11px;',
+      '    font-size: 10px;',
       '    font-weight: 400;',
       '    color: #cbd5e1;',
       '    line-height: 1.2;',
@@ -1138,8 +1142,8 @@
 
   function aplicarFaixaBeneficiosDesktop() {
     if (document.getElementById('jbc-benefits-bar')) return;
-    var header = document.querySelector('header.head-main, header');
-    if (!header || !header.parentNode) return;
+    var headLogo = document.querySelector('.js-head-logo');
+    if (!headLogo) return;
 
     var bar = document.createElement('div');
     bar.id = 'jbc-benefits-bar';
@@ -1152,7 +1156,7 @@
           '</div>' +
           '<div class="jbc-benefit-col-text">' +
             '<span class="jbc-benefit-col-title">5% OFF no Pix</span>' +
-            '<span class="jbc-benefit-col-sub">Desconto automático à vista</span>' +
+            '<span class="jbc-benefit-col-sub">Desconto automático</span>' +
           '</div>' +
         '</div>' +
         '<div class="jbc-benefit-col">' +
@@ -1173,18 +1177,9 @@
             '<span class="jbc-benefit-col-sub">Entrega rápida e segura</span>' +
           '</div>' +
         '</div>' +
-        '<div class="jbc-benefit-col">' +
-          '<div class="jbc-benefit-col-icon">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' +
-          '</div>' +
-          '<div class="jbc-benefit-col-text">' +
-            '<span class="jbc-benefit-col-title">Equipamentos Testados</span>' +
-            '<span class="jbc-benefit-col-sub">Qualidade e garantia JBC</span>' +
-          '</div>' +
-        '</div>' +
       '</div>';
 
-    header.parentNode.insertBefore(bar, header.nextSibling);
+    headLogo.appendChild(bar);
   }
 
   function extrairPrecoFrete(el) {
