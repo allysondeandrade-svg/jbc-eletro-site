@@ -39,7 +39,7 @@
       '  height: auto !important;',
       '}',
       '.pix-custom-block {',
-      '  margin-top: 6px;',
+      '  margin-top: 0;',
       '  text-align: left;',
       '  line-height: 1.25;',
       '  font-family: "Montserrat", sans-serif;',
@@ -130,14 +130,21 @@
       '  font-weight: 400;',
       '  color: #64748b;',
       '}',
-      '/* Estrelas na vitrine / tela inicial */',
+      '/* Estrelas na vitrine / tela inicial (altura fixa para manter todos os cards alinhados) */',
+      '.jbc-card-rating-slot {',
+      '  height: 20px;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  margin: 6px 0 6px 0;',
+      '}',
       '.jbc-card-rating {',
       '  display: inline-flex;',
       '  align-items: center;',
       '  gap: 4px;',
-      '  margin: 4px 0 0 0;',
+      '  margin: 0;',
       '  font-family: "Montserrat", sans-serif;',
       '  text-decoration: none;',
+      '  line-height: 1;',
       '}',
       '.jbc-card-rating-stars {',
       '  color: #f59e0b;',
@@ -149,6 +156,7 @@
       '  font-size: 11px;',
       '  font-weight: 500;',
       '  color: #64748b;',
+      '  line-height: 1;',
       '}',
       '@media (max-width: 767px) {',
       '  .pix-detail-block .pix-custom-value { font-size: 26px !important; }',
@@ -227,7 +235,10 @@
 
       var containerPreco = card.querySelector('.item-price-container') || precoEl.parentNode;
       if (containerPreco && containerPreco.parentNode) {
-        containerPreco.parentNode.insertBefore(bloco, containerPreco.nextSibling);
+        var ratingSlot = document.createElement('div');
+        ratingSlot.className = 'jbc-card-rating-slot';
+        containerPreco.parentNode.insertBefore(ratingSlot, containerPreco.nextSibling);
+        containerPreco.parentNode.insertBefore(bloco, ratingSlot.nextSibling);
         card.classList.add('has-pix-custom');
       }
     }
@@ -310,8 +321,8 @@
 
   function renderizarEstrelasCard(card, url, dados) {
     if (!dados || !dados.nota || card.querySelector('.jbc-card-rating')) return;
-    var blocoPix = card.querySelector('.pix-custom-block');
-    if (!blocoPix || !blocoPix.parentNode) return;
+    var slot = card.querySelector('.jbc-card-rating-slot');
+    if (!slot) return;
 
     var link = document.createElement('a');
     link.className = 'jbc-card-rating';
@@ -320,7 +331,7 @@
       '<span class="jbc-card-rating-stars">★★★★★</span>' +
       '<span class="jbc-card-rating-text">' + dados.nota + (dados.qtd ? ' (' + dados.qtd + ')' : '') + '</span>';
 
-    blocoPix.parentNode.insertBefore(link, blocoPix);
+    slot.appendChild(link);
   }
 
   function aplicarEstrelasVitrine() {
