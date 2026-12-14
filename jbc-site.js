@@ -492,12 +492,12 @@
       {
         nome: 'Fogões Industriais',
         url: 'https://www.jbceletro.com.br/fogoes-industriais/',
-        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/gemini_generated_image-95c796ad7c8b936c9617967430513907-320-0.webp'
+        img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-fogoes.jpg'
       },
       {
         nome: 'Fritadeiras Elétricas',
         url: 'https://www.jbceletro.com.br/fritadeiras-eletricas/',
-        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/fritadeira-eletrica-1-cuba-7-l-10-42ddbcd9e1388db0b317169510007736-320-0.webp'
+        img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-fritadeiras.jpg'
       },
       {
         nome: 'Chapas de Lanche',
@@ -507,7 +507,7 @@
       {
         nome: 'Estufas Elétricas',
         url: 'https://www.jbceletro.com.br/estufas-eletricas/',
-        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/estufa_6_bandejas_dupla_1-removebg-preview-10ba2e12b7e498a3f616986886518020-320-0.webp'
+        img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-estufas.png'
       },
       {
         nome: 'Panelas',
@@ -517,7 +517,7 @@
       {
         nome: 'Banhos-Marias',
         url: 'https://www.jbceletro.com.br/marmiteiros-eletricos1/',
-        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/marmiteiro-eletrico-12-marmitas-9-photoroom-7c71f99354488f0f9317823253841600-320-0.webp'
+        img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-banhos-marias.jpg'
       },
       {
         nome: 'Acessórios',
@@ -527,7 +527,7 @@
       {
         nome: 'Gaveteiros',
         url: 'https://www.jbceletro.com.br/gaveteiros-u2jlr/',
-        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/5-8aecb908f20df38e3017828622003414-320-0.webp'
+        img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-gaveteiros.jpg'
       }
     ];
 
