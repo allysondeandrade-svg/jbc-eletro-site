@@ -314,6 +314,36 @@
       '[data-store="product-share"] {',
       '  display: none !important;',
       '}',
+      '/* Filtro de frete: Mais Barato / Mais Rápido */',
+      '.jbc-shipping-filter {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 8px;',
+      '  margin: 10px 0 8px 0;',
+      '  font-family: "Montserrat", sans-serif;',
+      '}',
+      '.jbc-ship-btn {',
+      '  flex: 1;',
+      '  padding: 7px 12px;',
+      '  border-radius: 8px;',
+      '  border: 1.5px solid #e2e8f0;',
+      '  background: #F3F4F6;',
+      '  color: #334155;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  font-size: 12px;',
+      '  font-weight: 600;',
+      '  cursor: pointer;',
+      '  transition: all 0.2s ease;',
+      '}',
+      '.jbc-ship-btn:hover {',
+      '  border-color: #9C702F;',
+      '  color: #0f172a;',
+      '}',
+      '.jbc-ship-btn.is-active {',
+      '  background: #008060;',
+      '  border-color: #008060;',
+      '  color: #ffffff;',
+      '}',
       '@media (max-width: 767px) {',
       '  .page-header[data-store="page-title"] {',
       '    padding: 10px 0 !important;',
@@ -1157,6 +1187,88 @@
     header.parentNode.insertBefore(bar, header.nextSibling);
   }
 
+  function extrairPrecoFrete(el) {
+    var txt = (el.textContent || '').toLowerCase();
+    if (/gr[aá]tis/.test(txt)) return 0;
+    var m = txt.match(/r\$\s*([\d.,]+)/);
+    if (!m) return 999999;
+    var num = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+    return isNaN(num) ? 999999 : num;
+  }
+
+  function extrairPrazoFrete(el) {
+    var txt = (el.textContent || '').toLowerCase();
+    if (/hoje/.test(txt)) return 0;
+    if (/amanh[aã]/.test(txt)) return 1;
+
+    var mData = txt.match(/(\d{1,2})\/(\d{1,2})/);
+    if (mData) {
+      var dia = parseInt(mData[1], 10);
+      var mes = parseInt(mData[2], 10) - 1;
+      var hoje = new Date();
+      var alvo = new Date(hoje.getFullYear(), mes, dia);
+      if (alvo.getTime() < hoje.getTime() - 86400000 * 30) {
+        alvo.setFullYear(hoje.getFullYear() + 1);
+      }
+      return Math.max(0, Math.round((alvo.getTime() - hoje.getTime()) / 86400000));
+    }
+
+    var mDias = txt.match(/(\d+)\s*dia/);
+    if (mDias) return parseInt(mDias[1], 10);
+
+    return 9999;
+  }
+
+  function aplicarFiltroFrete() {
+    var resp = document.querySelector('.js-shipping-calculator-response');
+    if (!resp) return;
+
+    var lista = resp.querySelector('ul');
+    if (!lista) return;
+
+    var itens = lista.querySelectorAll('li');
+    if (itens.length < 2) return;
+
+    if (resp.querySelector('.jbc-shipping-filter')) return;
+
+    var bar = document.createElement('div');
+    bar.className = 'jbc-shipping-filter';
+    bar.innerHTML =
+      '<button type="button" class="jbc-ship-btn is-active" data-sort="barato">Mais Barato</button>' +
+      '<button type="button" class="jbc-ship-btn" data-sort="rapido">Mais Rápido</button>';
+
+    function ordenar(modo) {
+      var arr = Array.prototype.slice.call(lista.querySelectorAll('li'));
+      arr.sort(function (a, b) {
+        if (modo === 'barato') {
+          return extrairPrecoFrete(a) - extrairPrecoFrete(b);
+        }
+        var pa = extrairPrazoFrete(a);
+        var pb = extrairPrazoFrete(b);
+        return pa !== pb ? pa - pb : extrairPrecoFrete(a) - extrairPrecoFrete(b);
+      });
+      for (var i = 0; i < arr.length; i++) {
+        lista.appendChild(arr[i]);
+      }
+    }
+
+    var btns = bar.querySelectorAll('.jbc-ship-btn');
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          for (var j = 0; j < btns.length; j++) {
+            btns[j].classList.remove('is-active');
+          }
+          btn.classList.add('is-active');
+          ordenar(btn.getAttribute('data-sort'));
+        });
+      })(btns[i]);
+    }
+
+    lista.parentNode.insertBefore(bar, lista);
+    ordenar('barato');
+  }
+
   function aplicarTudo() {
     aplicarFaixaBeneficiosDesktop();
     aplicarCarrosselCategorias();
@@ -1167,6 +1279,7 @@
     aplicarSanfonaDescricao();
     aplicarIconesDescricao();
     reorganizarPaginaProduto();
+    aplicarFiltroFrete();
   }
 
   aplicarTudo();
