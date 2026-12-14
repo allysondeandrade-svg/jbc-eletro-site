@@ -179,6 +179,91 @@
       '  color: #64748b;',
       '  line-height: 1;',
       '}',
+      '/* Carrossel de Categorias (Bolinhas) na Home */',
+      '.jbc-cat-carousel-section {',
+      '  padding: 20px 0 8px 0;',
+      '  font-family: "Montserrat", sans-serif;',
+      '}',
+      '.jbc-cat-carousel-track {',
+      '  display: flex;',
+      '  align-items: flex-start;',
+      '  justify-content: center;',
+      '  gap: 24px;',
+      '  overflow-x: auto;',
+      '  scroll-snap-type: x mandatory;',
+      '  -webkit-overflow-scrolling: touch;',
+      '  scrollbar-width: none;',
+      '  padding: 6px 12px 10px 12px;',
+      '}',
+      '.jbc-cat-carousel-track::-webkit-scrollbar {',
+      '  display: none;',
+      '}',
+      '.jbc-cat-item {',
+      '  flex: 0 0 auto;',
+      '  width: 108px;',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  align-items: center;',
+      '  text-align: center;',
+      '  text-decoration: none !important;',
+      '  scroll-snap-align: start;',
+      '  transition: transform 0.2s ease;',
+      '}',
+      '.jbc-cat-item:hover {',
+      '  transform: translateY(-3px);',
+      '}',
+      '.jbc-cat-circle {',
+      '  width: 96px;',
+      '  height: 96px;',
+      '  border-radius: 50%;',
+      '  background: #ffffff;',
+      '  border: 2px solid #e2e8f0;',
+      '  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  overflow: hidden;',
+      '  padding: 10px;',
+      '  transition: border-color 0.2s ease, box-shadow 0.2s ease;',
+      '}',
+      '.jbc-cat-item:hover .jbc-cat-circle {',
+      '  border-color: #008060;',
+      '  box-shadow: 0 5px 14px rgba(0, 128, 96, 0.16);',
+      '}',
+      '.jbc-cat-circle img {',
+      '  width: 100%;',
+      '  height: 100%;',
+      '  object-fit: contain;',
+      '}',
+      '.jbc-cat-name {',
+      '  margin-top: 8px;',
+      '  font-size: 12px;',
+      '  font-weight: 600;',
+      '  color: #1e293b;',
+      '  line-height: 1.25;',
+      '}',
+      '@media (max-width: 767px) {',
+      '  .jbc-cat-carousel-section {',
+      '    padding: 14px 0 4px 0;',
+      '  }',
+      '  .jbc-cat-carousel-track {',
+      '    justify-content: flex-start;',
+      '    gap: 14px;',
+      '    padding: 4px 14px 8px 14px;',
+      '  }',
+      '  .jbc-cat-item {',
+      '    width: 80px;',
+      '  }',
+      '  .jbc-cat-circle {',
+      '    width: 74px;',
+      '    height: 74px;',
+      '    padding: 8px;',
+      '  }',
+      '  .jbc-cat-name {',
+      '    margin-top: 6px;',
+      '    font-size: 11px;',
+      '  }',
+      '}',
       '@media (max-width: 767px) {',
       '  .pix-detail-block .pix-custom-value { font-size: 26px !important; }',
       '  .pix-detail-block .pix-custom-suffix { font-size: 14px !important; }',
@@ -398,7 +483,67 @@
     }
   }
 
+  function aplicarCarrosselCategorias() {
+    if (document.getElementById('jbc-cat-carousel')) return;
+    var alvo = document.querySelector('[data-store="home-products-new"]');
+    if (!alvo || !alvo.parentNode) return;
+
+    var categorias = [
+      {
+        nome: 'Fogões Industriais',
+        url: 'https://www.jbceletro.com.br/fogoes-industriais/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/gemini_generated_image-95c796ad7c8b936c9617967430513907-320-0.webp'
+      },
+      {
+        nome: 'Fritadeiras Elétricas',
+        url: 'https://www.jbceletro.com.br/fritadeiras-eletricas/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/fritadeira-eletrica-1-cuba-7-l-10-42ddbcd9e1388db0b317169510007736-320-0.webp'
+      },
+      {
+        nome: 'Chapas de Lanche',
+        url: 'https://www.jbceletro.com.br/chapas-a-gas/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/chapa_40_x_80_com_prensa_1-removebg-preview-copia1-c4a21fb0f9cd3d8ea216790852930856-320-0.webp'
+      },
+      {
+        nome: 'Estufas Elétricas',
+        url: 'https://www.jbceletro.com.br/estufas-eletricas/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/estufa_6_bandejas_dupla_1-removebg-preview-10ba2e12b7e498a3f616986886518020-320-0.webp'
+      },
+      {
+        nome: 'Panelas',
+        url: 'https://www.jbceletro.com.br/panelas/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/8-1b8293a7bce805e87817823127203722-320-0.webp'
+      },
+      {
+        nome: 'Banhos-Marias',
+        url: 'https://www.jbceletro.com.br/marmiteiros-eletricos1/',
+        img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/marmiteiro-eletrico-12-marmitas-9-photoroom-7c71f99354488f0f9317823253841600-320-0.webp'
+      }
+    ];
+
+    var section = document.createElement('section');
+    section.id = 'jbc-cat-carousel';
+    section.className = 'jbc-cat-carousel-section';
+
+    var html = '<div class="container"><div class="jbc-cat-carousel-track">';
+    for (var i = 0; i < categorias.length; i++) {
+      var cat = categorias[i];
+      html +=
+        '<a class="jbc-cat-item" href="' + cat.url + '">' +
+          '<div class="jbc-cat-circle">' +
+            '<img src="' + cat.img + '" alt="' + cat.nome + '" loading="lazy">' +
+          '</div>' +
+          '<span class="jbc-cat-name">' + cat.nome + '</span>' +
+        '</a>';
+    }
+    html += '</div></div>';
+
+    section.innerHTML = html;
+    alvo.parentNode.insertBefore(section, alvo);
+  }
+
   function aplicarTudo() {
+    aplicarCarrosselCategorias();
     aplicarPrecoPix();
     aplicarPrecoPixDetalhe();
     aplicarEstrelasAvaliacao();
