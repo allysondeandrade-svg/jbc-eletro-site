@@ -104,12 +104,23 @@
       '  font-weight: 400;',
       '  color: #333333;',
       '}',
+      '.pix-promo-line {',
+      '  white-space: nowrap;',
+      '  font-size: 12px;',
+      '}',
+      '.pix-promo-word {',
+      '  font-size: 10px;',
+      '  font-weight: 400;',
+      '  color: #555555;',
+      '}',
       '.pix-compare-strike {',
       '  text-decoration: line-through;',
+      '  white-space: nowrap;',
       '}',
       '.pix-por-bold {',
       '  font-weight: 700;',
       '  color: #000000;',
+      '  white-space: nowrap;',
       '}',
       '/* Página do produto */',
       '.has-pix-detail-custom #price_display,',
@@ -140,6 +151,12 @@
       '  font-size: 15px;',
       '  font-weight: 400;',
       '  color: #333333;',
+      '}',
+      '.pix-detail-block .pix-promo-line {',
+      '  font-size: 14px;',
+      '}',
+      '.pix-detail-block .pix-promo-word {',
+      '  font-size: 11px;',
       '}',
       '/* Estrelas de avaliação clicáveis na página do produto */',
       '.jbc-rating-badge {',
@@ -310,13 +327,17 @@
       '  }',
       '  .pix-custom-suffix { font-size: 10px !important; }',
       '  .pix-custom-line2 { font-size: 11px !important; }',
+      '  .pix-promo-line { font-size: 9.5px !important; letter-spacing: -0.2px; }',
+      '  .pix-promo-word { font-size: 8px !important; }',
+      '  .pix-detail-block .pix-promo-line { font-size: 13px !important; }',
+      '  .pix-detail-block .pix-promo-word { font-size: 10px !important; }',
       '}'
     ].join('\n');
     document.head.appendChild(style);
   }
 
   function formatarBRL(valor) {
-    return 'R$ ' + valor.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return 'R$\u00A0' + valor.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
   function extrairNumero(texto) {
@@ -330,8 +351,9 @@
     if (!texto) return '';
     return texto
       .replace(/sem juros/gi, '')
-      .replace(/R\$\s*/g, 'R$ ')
+      .replace(/R\$\s*/g, 'R$\u00A0')
       .replace(/\s+/g, ' ')
+      .replace(/R\$ /g, 'R$\u00A0')
       .trim();
   }
 
@@ -360,8 +382,8 @@
       var linha2Html = '';
       if (temPromo) {
         linha2Html =
-          '<div class="pix-custom-line2">' +
-            'de <span class="pix-compare-strike">' + formatarBRL(valorCompare) + '</span> por <strong class="pix-por-bold">' + formatarBRL(valorOriginal) + '</strong>' +
+          '<div class="pix-custom-line2 pix-promo-line">' +
+            '<span class="pix-promo-word">de</span> <span class="pix-compare-strike">' + formatarBRL(valorCompare) + '</span> <span class="pix-promo-word">por</span> <strong class="pix-por-bold">' + formatarBRL(valorOriginal) + '</strong>' +
           '</div>' +
           '<div class="pix-custom-line2">' +
             (textoParcelas ? 'em ' + textoParcelas : 'no cartão') +
@@ -422,8 +444,8 @@
     var linha2Html = '';
     if (temPromo) {
       linha2Html =
-        '<div class="pix-custom-line2">' +
-          'de <span class="pix-compare-strike">' + formatarBRL(valorCompare) + '</span> por <strong class="pix-por-bold">' + formatarBRL(valorOriginal) + '</strong>' +
+        '<div class="pix-custom-line2 pix-promo-line">' +
+          '<span class="pix-promo-word">de</span> <span class="pix-compare-strike">' + formatarBRL(valorCompare) + '</span> <span class="pix-promo-word">por</span> <strong class="pix-por-bold">' + formatarBRL(valorOriginal) + '</strong>' +
         '</div>' +
         '<div class="pix-custom-line2">' +
           (textoParcelas ? 'em ' + textoParcelas : 'no cartão') +
