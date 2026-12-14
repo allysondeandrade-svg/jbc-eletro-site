@@ -104,6 +104,13 @@
       '  font-weight: 400;',
       '  color: #333333;',
       '}',
+      '.pix-compare-strike {',
+      '  text-decoration: line-through;',
+      '}',
+      '.pix-por-bold {',
+      '  font-weight: 700;',
+      '  color: #000000;',
+      '}',
       '/* Página do produto */',
       '.has-pix-detail-custom #price_display,',
       '.has-pix-detail-custom #compare_price_display,',
@@ -343,12 +350,28 @@
 
       var valorPix = valorOriginal * (1 - DESCONTO_PIX);
 
+      var compareEl = card.querySelector('.js-compare-price-display');
+      var valorCompare = compareEl ? extrairNumero(compareEl.textContent) : null;
+      var temPromo = valorCompare && valorCompare > valorOriginal;
+
       var parcelasEl = card.querySelector('.item-installments');
       var textoParcelas = parcelasEl ? limparParcelas(parcelasEl.textContent) : '';
 
-      var linha2 = textoParcelas
-        ? formatarBRL(valorOriginal) + ' em ' + textoParcelas
-        : formatarBRL(valorOriginal) + ' no cartão';
+      var linha2Html = '';
+      if (temPromo) {
+        linha2Html =
+          '<div class="pix-custom-line2">' +
+            'de <span class="pix-compare-strike">' + formatarBRL(valorCompare) + '</span> por <strong class="pix-por-bold">' + formatarBRL(valorOriginal) + '</strong>' +
+          '</div>' +
+          '<div class="pix-custom-line2">' +
+            (textoParcelas ? 'em ' + textoParcelas : 'no cartão') +
+          '</div>';
+      } else {
+        var linha2 = textoParcelas
+          ? formatarBRL(valorOriginal) + ' em ' + textoParcelas
+          : formatarBRL(valorOriginal) + ' no cartão';
+        linha2Html = '<div class="pix-custom-line2">' + linha2 + '</div>';
+      }
 
       var bloco = document.createElement('div');
       bloco.className = 'pix-custom-block';
@@ -357,7 +380,7 @@
           '<span class="pix-custom-value">' + formatarBRL(valorPix) + '</span>' +
           '<span class="pix-custom-suffix">no Pix ou</span>' +
         '</div>' +
-        '<div class="pix-custom-line2">' + linha2 + '</div>';
+        linha2Html;
 
       var containerPreco = card.querySelector('.item-price-container') || precoEl.parentNode;
       if (containerPreco && containerPreco.parentNode) {
@@ -381,8 +404,13 @@
     var container = precoEl.closest('[data-store^="product-price-"]') || precoEl.parentNode.parentNode;
     if (!container) return;
 
+    var compareEl = document.getElementById('compare_price_display');
+    var valorCompare = compareEl ? extrairNumero(compareEl.textContent) : null;
+    var temPromo = valorCompare && valorCompare > valorOriginal;
+    var chavePreco = String(valorOriginal) + '|' + String(temPromo ? valorCompare : '');
+
     var blocoExistente = container.querySelector('.pix-detail-block');
-    if (blocoExistente && blocoExistente.getAttribute('data-last-price') === String(valorOriginal)) {
+    if (blocoExistente && blocoExistente.getAttribute('data-last-price') === chavePreco) {
       return;
     }
 
@@ -391,9 +419,21 @@
     var parcelasEl = document.querySelector('.js-max-installments');
     var textoParcelas = parcelasEl ? limparParcelas(parcelasEl.textContent) : '';
 
-    var linha2 = textoParcelas
-      ? formatarBRL(valorOriginal) + ' em ' + textoParcelas
-      : formatarBRL(valorOriginal) + ' no cartão';
+    var linha2Html = '';
+    if (temPromo) {
+      linha2Html =
+        '<div class="pix-custom-line2">' +
+          'de <span class="pix-compare-strike">' + formatarBRL(valorCompare) + '</span> por <strong class="pix-por-bold">' + formatarBRL(valorOriginal) + '</strong>' +
+        '</div>' +
+        '<div class="pix-custom-line2">' +
+          (textoParcelas ? 'em ' + textoParcelas : 'no cartão') +
+        '</div>';
+    } else {
+      var linha2 = textoParcelas
+        ? formatarBRL(valorOriginal) + ' em ' + textoParcelas
+        : formatarBRL(valorOriginal) + ' no cartão';
+      linha2Html = '<div class="pix-custom-line2">' + linha2 + '</div>';
+    }
 
     if (!blocoExistente) {
       blocoExistente = document.createElement('div');
@@ -402,13 +442,13 @@
       container.classList.add('has-pix-detail-custom');
     }
 
-    blocoExistente.setAttribute('data-last-price', String(valorOriginal));
+    blocoExistente.setAttribute('data-last-price', chavePreco);
     blocoExistente.innerHTML =
       '<div class="pix-custom-line1">' +
         '<span class="pix-custom-value">' + formatarBRL(valorPix) + '</span>' +
         '<span class="pix-custom-suffix">no Pix ou</span>' +
       '</div>' +
-      '<div class="pix-custom-line2">' + linha2 + '</div>';
+      linha2Html;
   }
 
   function aplicarEstrelasAvaliacao() {
