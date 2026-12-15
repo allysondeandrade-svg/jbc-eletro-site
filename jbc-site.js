@@ -934,7 +934,7 @@
         img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/chapa_40_x_80_com_prensa_1-removebg-preview-copia1-c4a21fb0f9cd3d8ea216790852930856-320-0.webp'
       },
       {
-        nome: 'Estufas Elétricas',
+        nome: 'Estufas e Vitrines',
         url: 'https://www.jbceletro.com.br/estufas-eletricas/',
         img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-estufas.png'
       },
@@ -944,7 +944,7 @@
         img: 'https://dcdn-us.mitiendanube.com/stores/002/859/660/products/8-1b8293a7bce805e87817823127203722-320-0.webp'
       },
       {
-        nome: 'Banhos-Marias',
+        nome: 'Banhos-Maria',
         url: 'https://www.jbceletro.com.br/marmiteiros-eletricos1/',
         img: 'https://allysondeandrade-svg.github.io/jbc-eletro-site/img/cat-banhos-marias.jpg'
       },
