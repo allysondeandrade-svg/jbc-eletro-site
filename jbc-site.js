@@ -621,6 +621,61 @@
       '  width: 16px;',
       '  height: 16px;',
       '}',
+      '/* Perguntas Frequentes (FAQ) aninhado */',
+      '.jbc-faq-item {',
+      '  margin-bottom: 6px;',
+      '  background: #F9FAFB;',
+      '  border: 1px solid #F3F4F6;',
+      '  border-radius: 10px;',
+      '  overflow: hidden;',
+      '}',
+      '.jbc-faq-item:last-child {',
+      '  margin-bottom: 0;',
+      '}',
+      '.jbc-faq-q {',
+      '  width: 100%;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: space-between;',
+      '  gap: 10px;',
+      '  padding: 10px 12px;',
+      '  background: transparent;',
+      '  border: none;',
+      '  cursor: pointer;',
+      '  text-align: left;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  font-size: 13px;',
+      '  font-weight: 600;',
+      '  color: #1e293b;',
+      '}',
+      '.jbc-faq-q:hover {',
+      '  color: #9C702F;',
+      '}',
+      '.jbc-faq-q svg {',
+      '  flex: 0 0 16px;',
+      '  width: 16px;',
+      '  height: 16px;',
+      '  color: #64748b;',
+      '  transition: transform 0.2s ease, color 0.2s ease;',
+      '}',
+      '.jbc-faq-item.is-open .jbc-faq-q {',
+      '  color: #9C702F;',
+      '}',
+      '.jbc-faq-item.is-open .jbc-faq-q svg {',
+      '  transform: rotate(180deg);',
+      '  color: #9C702F;',
+      '}',
+      '.jbc-faq-a {',
+      '  display: none;',
+      '  padding: 0 12px 11px 12px;',
+      '  font-family: "Montserrat", sans-serif;',
+      '  font-size: 12.5px;',
+      '  line-height: 1.5;',
+      '  color: #475569;',
+      '}',
+      '.jbc-faq-item.is-open .jbc-faq-a {',
+      '  display: block;',
+      '}',
       '@media (max-width: 767px) {',
       '  .jbc-acc-header {',
       '    font-size: 13.5px;',
@@ -1264,6 +1319,111 @@
     ordenar('barato');
   }
 
+  function aplicarFaqProduto() {
+    if (document.getElementById('jbc-faq-accordion')) return;
+    var nomeEl = document.getElementById('product-name');
+    if (!nomeEl) return;
+
+    var desc = document.querySelector('.product-description .user-content') || document.querySelector('.user-content');
+    if (!desc) return;
+
+    var textoRef = ((nomeEl.textContent || '') + ' ' + (window.location.href || '')).toLowerCase();
+    var ehFogao = /fog[aã]o|fog[oõ]es/.test(textoRef);
+    var ehEletrico = /fritadeira|estufa|marmiteiro|banho|el[eé]tric/.test(textoRef);
+
+    var perguntas = [
+      {
+        q: 'O produto é novo e tem garantia?',
+        a: 'Sim! Todos os nossos equipamentos são novos, testados e regulados antes do envio, e contam com garantia contra defeitos de fabricação.'
+      },
+      {
+        q: 'Qual é o prazo de envio e como funciona a entrega?',
+        a: 'Enviamos para todo o Brasil com postagem rápida após a confirmação do pagamento. Você pode consultar o prazo exato e o valor do frete informando seu CEP logo acima nesta página.'
+      },
+      {
+        q: 'Quais são as formas de pagamento? Tem desconto no Pix?',
+        a: 'Aceitamos Pix com 5% de desconto automático, cartão de crédito em até 3x sem juros e boleto bancário.'
+      },
+      {
+        q: 'O produto acompanha nota fiscal?',
+        a: 'Sim, todos os pedidos são enviados com nota fiscal emitida no CPF ou CNPJ informado na compra.'
+      },
+      {
+        q: 'É difícil de montar? Vocês dão suporte após a compra?',
+        a: 'A montagem é simples e rápida. Além disso, após a compra enviamos vídeo explicativo e nossa equipe fica disponível pelo WhatsApp para tirar qualquer dúvida.'
+      },
+      {
+        q: 'Posso comprar mais de uma unidade no mesmo pedido?',
+        a: 'Para equipamentos maiores (como fogões industriais), recomendamos comprar 1 unidade por pedido devido ao limite de peso e dimensões das transportadoras.'
+      }
+    ];
+
+    if (ehFogao) {
+      perguntas.unshift({
+        q: 'Posso usar no botijão comum de cozinha (13 kg)?',
+        a: 'Sim! Os fogões de alta pressão já acompanham kit com mangueira e registro prontos para ligar direto no botijão comum de 13 kg (GLP). Não utilizar em gás encanado (de rua) sem adaptação.'
+      });
+    } else if (ehEletrico) {
+      perguntas.unshift({
+        q: 'O equipamento é bivolt ou preciso escolher a voltagem?',
+        a: 'Não é bivolt — escolha 110V ou 220V nas opções acima antes de clicar em Comprar.'
+      });
+    }
+
+    var grupo = document.createElement('div');
+    grupo.id = 'jbc-faq-accordion';
+    grupo.className = 'jbc-acc-group';
+
+    var header = document.createElement('button');
+    header.type = 'button';
+    header.className = 'jbc-acc-header';
+    header.innerHTML =
+      '<span class="jbc-acc-header-left">' +
+        '<span class="jbc-acc-header-icon">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+        '</span>' +
+        '<span>Perguntas Frequentes</span>' +
+      '</span>' +
+      '<svg class="jbc-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+    var body = document.createElement('div');
+    body.className = 'jbc-acc-body';
+
+    for (var i = 0; i < perguntas.length; i++) {
+      var item = document.createElement('div');
+      item.className = 'jbc-faq-item';
+      item.innerHTML =
+        '<button type="button" class="jbc-faq-q">' +
+          '<span>' + perguntas[i].q + '</span>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+        '</button>' +
+        '<div class="jbc-faq-a">' + perguntas[i].a + '</div>';
+
+      (function (it) {
+        it.querySelector('.jbc-faq-q').addEventListener('click', function () {
+          it.classList.toggle('is-open');
+        });
+      })(item);
+
+      body.appendChild(item);
+    }
+
+    header.addEventListener('click', function () {
+      grupo.classList.toggle('is-open');
+    });
+
+    grupo.appendChild(header);
+    grupo.appendChild(body);
+
+    var sanfonas = desc.querySelectorAll('.jbc-acc-group');
+    if (sanfonas.length > 0) {
+      var ultima = sanfonas[sanfonas.length - 1];
+      ultima.parentNode.insertBefore(grupo, ultima.nextSibling);
+    } else {
+      desc.insertBefore(grupo, desc.firstChild);
+    }
+  }
+
   function aplicarTudo() {
     aplicarFaixaBeneficiosDesktop();
     aplicarCarrosselCategorias();
@@ -1272,6 +1432,7 @@
     aplicarEstrelasAvaliacao();
     aplicarEstrelasVitrine();
     aplicarSanfonaDescricao();
+    aplicarFaqProduto();
     aplicarIconesDescricao();
     reorganizarPaginaProduto();
     aplicarFiltroFrete();
